@@ -44,8 +44,15 @@ public class Card : MonoBehaviour {
     #region Methods
     public override bool Equals(object other)
     {
-        Card a = other as Card;        
-        return this.frontSprite.name == a.frontSprite.name;       
+        Card a = other as Card;
+        if (a != null)
+        {
+            return this.frontSprite.name == a.frontSprite.name;
+        }
+        else
+        {
+            return false;
+        }
     }    
 
     public void ChangeSprite()  // gets called via animator

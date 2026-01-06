@@ -33,12 +33,16 @@ public class GameManager : MonoBehaviour {
     #endregion
 
     #region Constructor (Singleton)
-    static public GameManager S;
-    private GameManager() { }
+    public static GameManager S;
+    //private GameManager() { }
     public GameManager GetInstance()
     {
         if (S == null)
-            S = new GameManager();
+        {
+            //S = new GameManager();
+            S = this;
+        }
+            
         return S;
     }
     #endregion
@@ -61,14 +65,7 @@ public class GameManager : MonoBehaviour {
         else if (!gameOver && !gamePaused)
             timeLeft -= Time.deltaTime;
 
-        try
-        {
-            timeText.text = ":רתונש ןמז " + timeLeft.ToString().Remove(3);
-        }
-        catch (ArgumentOutOfRangeException)
-        {
-            timeText.text = ":רתונש ןמז " + timeLeft.ToString();
-        }        
+        timeText.text = ":רתונש ןמז " + timeLeft.ToString("0.0");
 
         if (!gameOver &&(pairsFound >= 6 || timeLeft == 0f))
             StartCoroutine(EndGame());
@@ -91,6 +88,10 @@ public class GameManager : MonoBehaviour {
     public void Init()
     {
         Debug.Log("Init");
+#if UNITY_MOBILE || true
+        GetComponent<PhotoPermission>().AskPermission();
+#endif
+        
         foreach (Card c in cards)
         {            
             Destroy(c.gameObject);
@@ -128,7 +129,7 @@ public class GameManager : MonoBehaviour {
         timeLeft = 30f;        
     }
 
-    IEnumerator EndGame()
+    private IEnumerator EndGame()
     {        
         score = pairsFound;        
         gameOver = true;
